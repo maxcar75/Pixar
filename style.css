@@ -1,0 +1,1127 @@
+/* style.css : site DataViz Pixar, aligné sur la maquette Figma (maquette-dataviz).
+   Ordre : variables, base, en-tête, sections, accueil, carrousel, graphique 1, catalogue,
+   fiche film + graphique 2, page « En savoir plus », mentions légales, pied de page, responsive. */
+
+:root {
+  --nuit: #26355e;        /* en-tête, à propos, carte du graphique 2 */
+  --bleu: #056597;        /* section du graphique 1 */
+  --vert: #93c25a;
+  --peche: #ff9f55;
+  --jaune: #ffce00;
+  --noir: #202226;
+  --gris-texte: #525861;
+  --bordure: #d2d5d9;
+  --gris-zone: #d9d9d9;
+  --gris-clair: #f4f5f6;
+
+  /* Couleurs des graphiques */
+  --g-jaune: #ffd65a;     /* rentabilité élevée (>= x5) */
+  --g-bleu: #44b7ff;      /* rentabilité faible (x2,5 à < x5) */
+  --g-orange: #ff6f00;    /* pas rentable (< x2,5) */
+  --g-axe: #ff8d26;
+  --g-seuil: #ff4a4a;
+  --g-budget: #8f90ff;
+  --g-box: #c0e2ff;
+
+  --font-texte: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-titre: 'Anonymous Pro', ui-monospace, monospace;
+  --font-graph: 'Stoke', Georgia, 'Times New Roman', serif;
+  --font-logo: 'Charlemagne', 'Cinzel', Georgia, serif;
+
+  /* Marge latérale : 95 px sur grand écran, moins sur petit écran */
+  --gutter: clamp(20px, 5vw, 95px);
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-texte);
+  color: var(--noir);
+  background: #fff;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; }
+h1, h2, p, dl, dd, figure { margin: 0; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--jaune);
+  outline-offset: 3px;
+}
+
+/* Lien d'évitement : visible seulement au clavier */
+.evitement {
+  position: absolute;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--jaune);
+  color: var(--noir);
+  font-weight: 700;
+}
+
+.evitement:focus { top: 16px; }
+
+/* ---------- En-tête ---------- */
+.entete {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: clamp(72px, 6.1vw, 117px);
+  padding: 12px var(--gutter);
+  background: var(--nuit);
+}
+
+.entete__marque {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 2.25vw, 43px);
+  color: #fff;
+  text-decoration: none;
+}
+
+.entete__marque img {
+  width: clamp(48px, 5vw, 96px);
+  height: auto;
+}
+
+.entete__titre {
+  font-family: var(--font-logo);
+  font-size: clamp(28px, 3.33vw, 64px);
+  line-height: 1;
+}
+
+.navbar ul {
+  display: flex;
+  gap: clamp(8px, 1.2vw, 22px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pastilles jaunes ; la page active est blanche. Texte foncé pour un contraste suffisant (RGAA). */
+.navbar a {
+  display: block;
+  padding: clamp(8px, 0.7vw, 13px) clamp(14px, 1.6vw, 30px);
+  border-radius: 999px;
+  background: var(--jaune);
+  color: var(--nuit);
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: clamp(12px, 1vw, 19px);
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.navbar a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.3);
+}
+
+.navbar a[aria-current="page"] { background: #fff; }
+
+/* ---------- Sections génériques ---------- */
+.section {
+  position: relative;
+  padding: clamp(56px, 5vw, 96px) var(--gutter);
+}
+
+.section--bleu { background: var(--bleu); color: #fff; }
+.section--vert { background: var(--vert); }
+.section--peche { background: var(--peche); }
+.section--nuit { background: var(--nuit); color: #fff; }
+
+.titre {
+  font-weight: 700;
+  font-size: clamp(28px, 2.7vw, 52px);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.titre--grand { font-size: clamp(40px, 4vw, 76px); }
+
+.section--bleu .titre,
+.section--nuit .titre { color: #fff; }
+
+.sous-titre {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.2vw, 23px);
+}
+
+.texte-clair { color: #fff; }
+
+.texte-clair p {
+  margin-top: 20px;
+  font-size: clamp(15px, 1.15vw, 22px);
+}
+
+.grille-deux {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 6vw, 160px);
+  align-items: center;
+}
+
+/* Image d'illustration (zones grises de la maquette) */
+.zone-image {
+  overflow: hidden;
+  height: clamp(200px, 19.4vw, 372px);
+  border-radius: 12px;
+  background: var(--gris-zone);
+}
+
+.zone-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: var(--jaune);
+  color: var(--nuit);
+  font-family: var(--font-titre);
+  font-weight: 700;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.2s ease;
+}
+
+.bouton:hover { transform: translateY(-2px); }
+
+/* ---------- Accueil : hero ---------- */
+.hero {
+  position: relative;
+  min-height: clamp(460px, 43.6vw, 837px);
+  overflow: hidden;
+  background: var(--nuit);
+  color: #fff;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 30%;
+}
+
+/* Voile sombre à gauche pour garder le texte lisible sur l'image */
+.hero::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(20, 26, 50, 0.65) 0%, rgba(20, 26, 50, 0) 60%);
+}
+
+.hero__contenu {
+  position: relative;
+  z-index: 1;
+  padding: clamp(90px, 11.5vw, 220px) var(--gutter) 60px;
+}
+
+.hero h1 {
+  font-family: var(--font-titre);
+  font-size: clamp(34px, 4vw, 76px);
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+}
+
+.hero p {
+  max-width: 565px;
+  margin-top: clamp(20px, 2.3vw, 44px);
+  font-size: clamp(15px, 1.3vw, 25px);
+}
+
+/* ---------- Carrousel (accueil et fiche film) ---------- */
+.carrousel {
+  --visibles: 4;
+  --espace: clamp(16px, 3.6vw, 70px);
+
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: clamp(12px, 3vw, 60px);
+  margin-top: clamp(40px, 4vw, 80px);
+}
+
+/* Fenêtre : défile horizontalement, sans barre visible */
+.carrousel__fenetre {
+  overflow-x: auto;
+  padding: 12px 0;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.carrousel__fenetre::-webkit-scrollbar { display: none; }
+
+.carrousel__piste {
+  display: flex;
+  gap: var(--espace);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Chaque carte occupe exactement 1/--visibles de la fenêtre */
+.carrousel__piste > li {
+  flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--espace)) / var(--visibles));
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Flèches : cercle blanc, flèche noire */
+.carrousel__fleche {
+  width: clamp(44px, 3.7vw, 72px);
+  height: clamp(44px, 3.7vw, 72px);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  font-size: clamp(20px, 1.6vw, 30px);
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.carrousel__fleche:hover:not(:disabled) {
+  transform: scale(1.08);
+  background: var(--jaune);
+}
+
+.carrousel__fleche:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Carte film : fond blanc, coins arrondis, affiche arrondie */
+.carte-film {
+  display: block;
+  height: 100%;
+  padding: 8px 8px 14px;
+  border-radius: 20px;
+  background: #fff;
+  color: #000;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.carte-film:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.18);
+}
+
+.carte-film__affiche {
+  display: block;
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--gris-zone);
+}
+
+.carte-film__affiche img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.carte-film__titre {
+  display: block;
+  margin-top: 10px;
+  padding: 0 4px;
+  font-weight: 700;
+  font-size: clamp(14px, 0.95vw, 18px);
+}
+
+.carte-film__annee {
+  display: block;
+  padding: 0 4px;
+  font-size: clamp(13px, 0.9vw, 17px);
+}
+
+/* ---------- Graphique 1 : multiplicateur de rentabilité par année ---------- */
+.graph {
+  --axe: clamp(44px, 3.2vw, 61px);      /* distance entre l'axe et la première colonne */
+  --plot-h: clamp(300px, 30vw, 560px);  /* hauteur de la zone des barres */
+  --barre: clamp(12px, 1.5vw, 30px);    /* largeur d'une barre */
+
+  margin-top: clamp(32px, 3.5vw, 60px);
+  font-family: var(--font-graph);
+  color: #fff;
+}
+
+.graph__entete {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 40px;
+  padding-left: var(--axe);
+}
+
+.graph__axe-titre {
+  color: var(--g-axe);
+  font-size: clamp(15px, 1.04vw, 20px);
+}
+
+.graph__legende {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(14px, 1vw, 19px);
+}
+
+.graph__legende li,
+.legende-carte li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.graph__pastille {
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+}
+
+.graph__pastille--pas-rentable { background: var(--g-orange); }
+.graph__pastille--faible { background: var(--g-bleu); }
+.graph__pastille--elevee { background: var(--g-jaune); }
+.graph__pastille--inconnu { border: 2px dashed #fff; }
+
+.graph__corps {
+  position: relative;
+  padding-left: var(--axe);
+}
+
+.graph__plot {
+  position: relative;
+  height: var(--plot-h);
+  margin-top: 64px;
+}
+
+/* Axe vertical avec flèche vers le haut */
+.graph__axe {
+  position: absolute;
+  left: 0;
+  top: -40px;
+  bottom: 0;
+  border-left: 3px solid var(--g-axe);
+}
+
+.graph__axe::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: -9px;
+  border: 9px solid transparent;
+  border-top: 0;
+  border-bottom: 14px solid var(--g-axe);
+}
+
+.graph__tick {
+  position: absolute;
+  left: calc(var(--axe) * -1);
+  bottom: var(--pos);
+  width: calc(var(--axe) - 14px);
+  transform: translateY(50%);
+  text-align: right;
+  font-size: clamp(14px, 1vw, 19px);
+  color: var(--g-axe);
+}
+
+.graph__tick--seuil { color: var(--g-seuil); }
+
+/* Ligne pointillée du seuil x2,5 */
+.graph__seuil {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--pos);
+  border-top: 2px dashed var(--g-seuil);
+}
+
+/* Une colonne par année, toutes de même largeur (identique à la frise) */
+.graph__slots {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.graph__slot {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.graph__slot:hover,
+.graph__slot:focus-within { z-index: 10; }
+
+/* Barres de l'année : côte à côte, centrées, posées sur la frise (bottom: 0) */
+.graph__barres {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  transform: translateX(-50%);
+}
+
+.barre {
+  --decal: -50%;                /* centre la vignette sur la barre */
+  position: relative;
+  display: block;
+  width: var(--barre);
+  height: var(--h);
+  color: #fff;
+  text-decoration: none;
+  transition: filter 0.2s ease;
+}
+
+.barre--pas-rentable { background: var(--g-orange); }
+.barre--faible { background: var(--g-bleu); }
+.barre--elevee { background: var(--g-jaune); }
+
+/* Budget non renseigné : simple repère en pointillés, sans hauteur de donnée */
+.barre--inconnu {
+  height: 36px;
+  border: 2px dashed #fff;
+  border-bottom: 0;
+}
+
+.barre__inconnu {
+  display: block;
+  padding-top: 6px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.barre:hover,
+.barre:focus-visible { filter: brightness(1.12); }
+
+/* Vignette noire au survol / au focus */
+.barre__info {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: 50%;
+  z-index: 5;
+  width: 250px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #000;
+  color: #fff;
+  font-size: 14px;
+  line-height: 1.3;
+  text-align: left;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(var(--decal), 8px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+/* Barres hautes : la vignette s'ouvre vers le bas, sur la barre, pour ne pas sortir du graphique */
+.barre--haute .barre__info {
+  bottom: auto;
+  top: 20px;
+}
+
+/* Premières et dernières années : vignette alignée vers l'intérieur */
+.graph__slot:nth-child(-n+2) .barre { --decal: 0%; }
+.graph__slot:nth-last-child(-n+2) .barre { --decal: calc(-100% + var(--barre)); }
+
+.barre:hover .barre__info,
+.barre:focus-visible .barre__info {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(var(--decal), 0);
+}
+
+.barre__info-haut {
+  display: grid;
+  grid-template-columns: 84px 1fr;
+  gap: 12px;
+}
+
+.barre__vignette {
+  display: block;
+  height: 126px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--gris-zone);
+}
+
+.barre__vignette img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.barre__texte {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.barre__nom { font-size: 16px; }
+
+.barre__ligne {
+  display: block;
+  color: #cfd3d8;
+}
+
+.barre__ligne strong {
+  display: block;
+  font-weight: 400;
+  font-size: 16px;
+  color: #fff;
+}
+
+.barre__bouton {
+  display: block;
+  margin-top: 12px;
+  padding: 8px;
+  border-radius: 6px;
+  background: #75acff;
+  color: #000;
+  text-align: center;
+}
+
+/* Frise des années : noire, pointillés blancs, collée sous les barres */
+.graph__annees {
+  display: flex;
+  align-items: center;
+  width: calc(100% + var(--axe));
+  height: 48px;
+  margin-left: calc(var(--axe) * -1);
+  padding-left: var(--axe);
+  background: #000;
+  border-top: 3px dotted #fff;
+  border-bottom: 3px dotted #fff;
+}
+
+.graph__annee {
+  flex: 1 1 0;
+  min-width: 0;
+  text-align: center;
+  font-size: clamp(12px, 0.94vw, 18px);
+}
+
+.graph__note {
+  margin-top: 20px;
+  font-family: var(--font-texte);
+  font-size: clamp(13px, 0.94vw, 17px);
+}
+
+/* ---------- Catalogue ---------- */
+.banniere {
+  height: clamp(200px, 29vw, 560px);
+  overflow: hidden;
+  background: #7fa4d1;
+}
+
+.banniere img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.catalogue {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(20px, 2.4vw, 46px) clamp(16px, 2.1vw, 40px);
+  max-width: 1300px;
+  margin: clamp(32px, 3vw, 56px) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Fiche film ---------- */
+.fiche {
+  padding: clamp(40px, 4vw, 80px) var(--gutter) clamp(56px, 5vw, 96px);
+  background: var(--vert);
+}
+
+.fiche__retour {
+  display: inline-block;
+  font-family: var(--font-graph);
+  font-size: clamp(17px, 1.3vw, 25px);
+  color: var(--noir);
+}
+
+.fiche__retour:hover { color: var(--nuit); }
+
+.fiche__grille {
+  display: grid;
+  grid-template-columns: minmax(0, 352px) minmax(0, 1fr) minmax(0, 360px);
+  gap: clamp(24px, 4vw, 80px);
+  align-items: start;
+  margin-top: clamp(24px, 2.5vw, 48px);
+}
+
+.fiche__affiche {
+  aspect-ratio: 2 / 3;
+  overflow: hidden;
+  border-radius: clamp(18px, 1.6vw, 30px);
+  background: var(--gris-zone);
+}
+
+.fiche__affiche img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fiche__texte { padding-top: clamp(0px, 2vw, 40px); }
+
+.fiche__titre {
+  font-size: clamp(40px, 4.4vw, 84px);
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+}
+
+.fiche__accroche {
+  margin-top: clamp(14px, 1.35vw, 26px);
+  font-size: clamp(18px, 1.5vw, 28px);
+  color: #fff;
+}
+
+.fiche__infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0 28px;
+}
+
+.info {
+  min-width: 140px;
+  padding: 12px 20px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.info dt,
+.stat dt {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: clamp(12px, 0.8vw, 15px);
+  text-transform: uppercase;
+  color: var(--gris-texte);
+}
+
+.info dd,
+.stat dd {
+  font-weight: 700;
+  font-size: clamp(17px, 1.25vw, 24px);
+}
+
+.fiche__synopsis-titre {
+  font-size: clamp(18px, 1.25vw, 24px);
+}
+
+.fiche__synopsis {
+  max-width: 800px;
+  margin-top: 8px;
+  font-size: clamp(16px, 1.2vw, 23px);
+  color: #fff;
+}
+
+/* ---------- Graphique 2 : budget vs box-office du film ---------- */
+.graph2 {
+  padding: 28px 28px 24px;
+  border-radius: 12px;
+  background: var(--nuit);
+  color: #fff;
+  font-family: var(--font-graph);
+}
+
+.graph2__titre {
+  font-size: 18px;
+  color: #cfd3d8;
+}
+
+.graph2__mult {
+  margin-top: 4px;
+  text-align: center;
+  font-size: clamp(30px, 2.2vw, 42px);
+  color: var(--jaune);
+}
+
+/* Zone des barres : les barres sont posées en bas, côte à côte */
+.graph2__plot {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 280px;
+  margin-top: 36px;
+  border-bottom: 2px solid #fff;
+}
+
+.graph2__barre {
+  position: relative;
+  width: 64px;
+  height: var(--h);
+}
+
+.graph2__barre--budget { background: var(--g-budget); }
+.graph2__barre--box { background: var(--g-box); }
+
+/* Montant affiché au-dessus de chaque barre */
+.graph2__barre span {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+/* Budget NULL : cadre en pointillés, aucun montant inventé */
+.graph2__barre--vide {
+  display: flex;
+  align-items: center;
+  width: 110px;
+  height: 90px;
+  margin-right: 12px;
+  border: 2px dashed #fff;
+  border-bottom: 0;
+}
+
+.graph2__barre--vide span {
+  position: static;
+  transform: none;
+  width: 100%;
+  text-align: center;
+  white-space: normal;
+  font-size: 14px;
+}
+
+/* Seuil estimé (budget x2,5) : trait rouge */
+.graph2__seuil {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  bottom: var(--pos);
+  border-top: 3px solid var(--g-seuil);
+}
+
+.graph2__seuil span {
+  position: absolute;
+  left: 0;
+  bottom: 4px;
+  font-size: 14px;
+}
+
+.graph2__valeurs {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  font-family: var(--font-texte);
+  font-size: 15px;
+}
+
+.graph2__valeurs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.graph2__valeurs dt {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #cfd3d8;
+}
+
+.graph2__valeurs dd {
+  font-weight: 700;
+  text-align: right;
+}
+
+.graph2__pastille {
+  width: 16px;
+  height: 16px;
+}
+
+.graph2__pastille--budget { background: var(--g-budget); }
+.graph2__pastille--box { background: var(--g-box); }
+.graph2__pastille--seuil { height: 3px; background: var(--g-seuil); }
+
+.graph2__statut {
+  margin-top: 16px;
+  font-size: 17px;
+  color: var(--jaune);
+}
+
+/* ---------- Page « En savoir plus » ---------- */
+.bandeau {
+  height: clamp(180px, 30vw, 580px);
+  overflow: hidden;
+  background: #000;
+}
+
+.bandeau img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.section--degrade {
+  padding-top: clamp(80px, 10vw, 200px);
+  padding-bottom: clamp(80px, 8vw, 160px);
+  background: linear-gradient(180deg, #11181c, #023a73);
+  color: #fff;
+}
+
+.section--degrade .titre { color: #fff; }
+
+.constats,
+.legende-carte {
+  padding: clamp(20px, 2vw, 36px);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--noir);
+}
+
+.constats__titre,
+.legende-carte__titre {
+  font-size: clamp(20px, 1.5vw, 28px);
+}
+
+.constats ul,
+.legende-carte ul {
+  display: grid;
+  gap: 14px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(15px, 1.05vw, 20px);
+}
+
+.constats li {
+  padding-left: 14px;
+  border-left: 4px solid var(--jaune);
+}
+
+.legende-carte .graph__pastille--inconnu { border-color: var(--noir); }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.stat {
+  min-width: 200px;
+  padding: 14px 20px;
+  border: 1px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--gris-clair);
+  color: var(--noir);
+}
+
+.texte-clair .petite-note { font-size: clamp(13px, 0.9vw, 17px); }
+
+.sources {
+  margin-top: 28px;
+  padding: 16px 20px;
+  border-radius: 9px;
+  background: #fff;
+  color: var(--gris-texte);
+}
+
+.sources strong { color: var(--noir); }
+
+.texte-clair .sources p {
+  margin-top: 6px;
+  font-size: clamp(14px, 0.99vw, 19px);
+}
+
+.sources a { color: var(--nuit); }
+
+/* ---------- Mentions légales ---------- */
+.section--mentions { background: var(--gris-clair); }
+
+.mentions { max-width: 900px; }
+
+.mentions h2 {
+  margin-top: 36px;
+  font-size: clamp(20px, 1.5vw, 28px);
+}
+
+.mentions p {
+  margin-top: 10px;
+  font-size: clamp(15px, 1.05vw, 19px);
+}
+
+.mentions a { color: var(--nuit); }
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: clamp(28px, 2.3vw, 45px) clamp(20px, 8.3vw, 160px);
+  background: #000;
+  color: #fff;
+}
+
+.pied__haut,
+.pied__bas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.pied__haut {
+  padding-bottom: 20px;
+  border-bottom: 1px solid #656b72;
+}
+
+.pied__bas { padding-top: 20px; }
+
+.pied__logo {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  font-size: clamp(20px, 1.5vw, 28px);
+  letter-spacing: 6px;
+}
+
+.pied__sous,
+.pied__bas p {
+  font-size: clamp(13px, 0.9vw, 17px);
+  color: #d2d5d9;
+}
+
+.pied__liens {
+  display: flex;
+  flex-wrap: wrap;
+  gap: clamp(14px, 2vw, 40px);
+}
+
+.pied a {
+  color: #fff;
+  font-size: clamp(14px, 0.95vw, 18px);
+  text-decoration: none;
+}
+
+.pied a:hover,
+.pied a[aria-current="page"] { color: var(--jaune); }
+
+/* ---------- Tablette (jusqu'à 1200 px) ---------- */
+@media (max-width: 1200px) {
+  .carrousel { --visibles: 3; }
+  .catalogue { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
+  /* Le graphique 2 passe sous l'affiche et le texte */
+  .fiche__grille { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); }
+  .graph2 { grid-column: 1 / -1; max-width: 520px; }
+}
+
+/* ---------- Petite tablette (jusqu'à 900 px) ---------- */
+@media (max-width: 900px) {
+  .carrousel { --visibles: 2; }
+  .catalogue { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+  .grille-deux,
+  .fiche__grille { grid-template-columns: minmax(0, 1fr); }
+
+  .fiche__affiche { max-width: 280px; }
+  .graph2 { max-width: none; }
+}
+
+/* ---------- Mobile (jusqu'à 600 px) ---------- */
+@media (max-width: 600px) {
+  .entete {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .navbar,
+  .navbar ul { width: 100%; }
+
+  .navbar li { flex: 1; }
+  .navbar a { text-align: center; padding-inline: 8px; }
+
+  .hero::after { background: rgba(20, 26, 50, 0.55); }
+
+  .carrousel { --visibles: 1; gap: 8px; }
+  .catalogue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .pied__haut,
+  .pied__bas {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* Graphique 1 : défilement horizontal ; la marge haute laisse la place aux vignettes */
+  .graph__scroll {
+    overflow-x: auto;
+    margin-top: -240px;
+    padding: 240px 0 8px;
+  }
+
+  .graph__defil { min-width: 900px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after { transition: none !important; }
+}
+
+/* ---------- Fiche film : les 3 films suivants ---------- */
+.cartes-suivantes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 260px));
+  justify-content: center;
+  gap: clamp(20px, 4vw, 80px);
+  margin: clamp(32px, 3.6vw, 70px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Message affiché si JavaScript est désactivé */
+.noscript {
+  padding: 16px var(--gutter);
+  background: var(--jaune);
+  font-weight: 700;
+}
+
+@media (max-width: 600px) {
+  .cartes-suivantes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

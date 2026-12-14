@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mentions légales · Les films Pixar sont-ils rentables ?</title>
+  <meta name="description" content="Mentions légales, propriété intellectuelle et données personnelles du site.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Inter:wght@400;700&family=Stoke:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="haut">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a href="index.html" class="entete__marque" aria-label="Pixar, retour à l'accueil">
+    <img src="img-pixar-webp/logo-pixar.png" alt="" width="104" height="76">
+    <span class="entete__titre">PIXAR</span>
+  </a>
+  <nav class="navbar" aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="catalogue.html">Films</a></li>
+      <li><a href="histoire.html">En savoir plus</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+
+
+  <section class="section section--mentions">
+    <h1 class="titre">Mentions légales</h1>
+
+    <div class="mentions">
+      <h2>Éditeur du site</h2>
+      <p>Ce site statique, publié sur GitHub Pages, est un projet étudiant réalisé dans le cadre de la SAÉ 3.03 « Concevoir des visualisations de données » du BUT MMI, [nom de l'IUT et de l'université], année universitaire 2026-2027.</p>
+      <p>Auteurs : [Prénom NOM], [Prénom NOM]. Contact : [adresse e-mail].</p>
+      <p>Directeur ou directrice de la publication : [Prénom NOM].</p>
+
+      <h2>Hébergement</h2>
+      <p>GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis.</p>
+
+      <h2>Propriété intellectuelle</h2>
+      <p>Ce site est indépendant : il n'est ni affilié, ni approuvé, ni sponsorisé par Pixar Animation Studios ou The Walt Disney Company.</p>
+      <p>Les affiches, images et titres des films ainsi que les marques « Pixar » et « Disney » sont la propriété de leurs ayants droit (© Disney / Pixar). Ils sont reproduits à titre d'illustration, dans un cadre pédagogique et non commercial. Tout ayant droit qui souhaite le retrait d'un visuel peut écrire à l'adresse de contact ci-dessus : il sera retiré sans délai.</p>
+      <p>Les textes, la mise en page, les graphiques et le code source du site sont l'œuvre de leurs auteurs. Toute reproduction sans autorisation est interdite.</p>
+
+      <h2>Sources des données</h2>
+      <p>Les budgets de production et recettes mondiales proviennent de <a href="https://fr.wikipedia.org/wiki/Box-office_des_films_d%27animation_Pixar">Wikipédia</a> (contenu sous licence CC BY-SA 4.0) et de <a href="https://www.boxofficemojo.com/">Box Office Mojo</a>. Les montants sont en dollars américains nominaux. Le seuil de rentabilité (budget × 2,5) et le multiplicateur sont des estimations calculées par les auteurs, pas des données comptables officielles.</p>
+
+      <h2>Données personnelles</h2>
+      <p>Ce site ne collecte aucune donnée personnelle : il n'a ni formulaire, ni compte utilisateur, ni cookie, ni outil de mesure d'audience.</p>
+      <p>Les polices de caractères sont chargées depuis Google Fonts : à cette occasion, votre adresse IP est transmise aux serveurs de Google. Conformément au Règlement général sur la protection des données (RGPD) et à la loi Informatique et Libertés, vous pouvez exercer vos droits d'accès, de rectification et d'effacement en écrivant à l'adresse de contact ci-dessus, ou adresser une réclamation à la <a href="https://www.cnil.fr/">CNIL</a>.</p>
+
+      <h2>Accessibilité</h2>
+      <p>Le site vise le respect des recommandations du RGAA : navigation au clavier, textes alternatifs, contrastes et descriptions textuelles des graphiques.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied__haut">
+    <div>
+      <p class="pied__logo">PIXAR</p>
+      <p class="pied__sous">Filmographie et visualisation de données</p>
+    </div>
+    <nav class="pied__liens" aria-label="Liens du pied de page">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Films</a>
+      <a href="histoire.html">En savoir plus</a>
+      <a href="mentions-legales.html" aria-current="page">Mentions légales</a>
+    </nav>
+  </div>
+  <div class="pied__bas">
+    <p>Projet étudiant indépendant, non affilié à Pixar ni à Disney.</p>
+    <a href="#haut">Retour en haut ↑</a>
+  </div>
+</footer>
+
+<!-- Les données d'abord, puis le script qui construit les pages -->
+<script src="films-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

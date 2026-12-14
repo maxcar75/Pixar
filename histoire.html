@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>En savoir plus · Les films Pixar sont-ils rentables ?</title>
+  <meta name="description" content="Méthodologie, sources et grands constats de la datavisualisation sur la rentabilité des films Pixar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Inter:wght@400;700&family=Stoke:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="haut">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a href="index.html" class="entete__marque" aria-label="Pixar, retour à l'accueil">
+    <img src="img-pixar-webp/logo-pixar.png" alt="" width="104" height="76">
+    <span class="entete__titre">PIXAR</span>
+  </a>
+  <nav class="navbar" aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="catalogue.html">Films</a></li>
+      <li><a href="histoire.html" aria-current="page">En savoir plus</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+  <noscript><p class="noscript">Activez JavaScript pour afficher les données des films.</p></noscript>
+
+  <div class="bandeau" aria-hidden="true">
+    <img src="img-pixar-webp/bandeau-films.webp" alt="">
+  </div>
+
+  <section class="section section--degrade">
+    <div class="grille-deux">
+      <div>
+        <h1 class="titre titre--grand">À propos<br>du projet</h1>
+        <p class="texte-clair">Comment le seuil de rentabilité et les performances commerciales des films Pixar ont-ils évolué depuis <span data-premiere>1995</span>, et quels films ont été les plus performants au cinéma&nbsp;? Ce site compare, film après film, le budget de production et les recettes mondiales en salles.</p>
+      </div>
+      <div class="zone-image">
+        <img src="img-pixar-webp/hero-wall-e.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--vert">
+    <div class="grille-deux">
+      <div class="constats">
+        <h2 class="constats__titre">Les grands constats</h2>
+        <!-- Calculés par script.js à partir de films-data.js -->
+        <ul id="constats"></ul>
+      </div>
+
+      <div class="texte-clair">
+        <h2 class="titre">Suivre Pixar, film après film</h2>
+        <p>Le graphique d'accueil place chaque long métrage sur la frise de sa date de sortie. Les fiches donnent ensuite le contexte de chaque titre : son année, sa durée, son équipe, son budget et ses recettes mondiales.</p>
+
+        <dl class="stats">
+          <div class="stat">
+            <dt>Période couverte</dt>
+            <dd><span data-premiere>1995</span> — <span data-derniere>2026</span></dd>
+          </div>
+          <div class="stat">
+            <dt>Films recensés</dt>
+            <dd><span data-nb-films>27</span> longs métrages</dd>
+          </div>
+        </dl>
+        <p class="petite-note">Les courts métrages, les séries, les ressorties, la vidéo et le streaming ne sont pas comptés.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--nuit">
+    <div class="grille-deux">
+      <div class="texte-clair">
+        <h2 class="titre">Comment lire les données&nbsp;?</h2>
+        <p>Le <strong>multiplicateur</strong> divise le box-office mondial par le budget de production. Le <strong>seuil de rentabilité estimé</strong> vaut 2,5 fois le budget : il tient compte, de façon simplifiée, du marketing et de la part des recettes conservée par les salles.</p>
+        <p>C'est une convention de comparaison entre les films, pas un bénéfice net ni une rentabilité comptable. Les montants sont nominaux (dollars de l'année de sortie), sans correction de l'inflation. Quand le budget n'est pas publié, il est indiqué « Budget non renseigné » et aucun multiplicateur n'est calculé.</p>
+
+        <div class="sources">
+          <strong>Sources de référence</strong>
+          <p><a href="https://fr.wikipedia.org/wiki/Box-office_des_films_d%27animation_Pixar">Wikipédia — Box-office des films d'animation Pixar</a></p>
+          <p><a href="https://www.boxofficemojo.com/">Box Office Mojo</a> — recettes mondiales en salles</p>
+          <p>Filmographie officielle de Pixar — titres et années de sortie</p>
+        </div>
+      </div>
+
+      <div class="legende-carte">
+        <h2 class="legende-carte__titre">Code couleur</h2>
+        <ul>
+          <li><span class="graph__pastille graph__pastille--pas-rentable"></span>Moins de x2,5 : seuil estimé non atteint</li>
+          <li><span class="graph__pastille graph__pastille--faible"></span>De x2,5 à moins de x5 : seuil dépassé, rentabilité faible</li>
+          <li><span class="graph__pastille graph__pastille--elevee"></span>x5 et plus : rentabilité élevée</li>
+          <li><span class="graph__pastille graph__pastille--inconnu"></span>Budget non renseigné</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied__haut">
+    <div>
+      <p class="pied__logo">PIXAR</p>
+      <p class="pied__sous">Filmographie et visualisation de données</p>
+    </div>
+    <nav class="pied__liens" aria-label="Liens du pied de page">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html">Films</a>
+      <a href="histoire.html" aria-current="page">En savoir plus</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+  <div class="pied__bas">
+    <p>Projet étudiant indépendant, non affilié à Pixar ni à Disney.</p>
+    <a href="#haut">Retour en haut ↑</a>
+  </div>
+</footer>
+
+<!-- Les données d'abord, puis le script qui construit les pages -->
+<script src="films-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

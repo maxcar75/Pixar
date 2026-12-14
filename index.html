@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil · Les films Pixar sont-ils rentables ?</title>
+  <meta name="description" content="Datavisualisation : la rentabilité des longs métrages Pixar au cinéma depuis 1995.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Inter:wght@400;700&family=Stoke:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="haut">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a href="index.html" class="entete__marque" aria-label="Pixar, retour à l'accueil">
+    <img src="img-pixar-webp/logo-pixar.png" alt="" width="104" height="76">
+    <span class="entete__titre">PIXAR</span>
+  </a>
+  <nav class="navbar" aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html" aria-current="page">Accueil</a></li>
+      <li><a href="catalogue.html">Films</a></li>
+      <li><a href="histoire.html">En savoir plus</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+  <noscript><p class="noscript">Activez JavaScript pour afficher les données des films.</p></noscript>
+
+  <section class="hero">
+    <img class="hero__image" src="img-pixar-webp/hero-wall-e.webp" alt="">
+    <div class="hero__contenu">
+      <h1>Les films Pixar<br>sont-ils rentables&nbsp;?</h1>
+      <p>Depuis la sortie de Toy Story en <span data-premiere>1995</span>, explorez la filmographie du studio à travers l'économie de ses films.</p>
+    </div>
+  </section>
+
+  <section class="section section--bleu" aria-labelledby="titre-graph1">
+    <h2 class="titre" id="titre-graph1">Rentabilité des films Pixar au cinéma</h2>
+    <p class="sous-titre">Suivez l'évolution de la rentabilité des longs métrages du studio sortis au cinéma, de <span data-premiere>1995</span> à <span data-derniere>2026</span>.</p>
+
+    <!-- Graphique 1 : construit par script.js à partir de films-data.js -->
+    <figure class="graph" id="graphique-1"></figure>
+  </section>
+
+  <section class="section section--vert" aria-labelledby="titre-films">
+    <h2 class="titre" id="titre-films">Explorer les films plus en détails&nbsp;!</h2>
+    <p class="sous-titre">Parcourez les sorties par année et ouvrez la fiche d'un film pour en savoir plus.</p>
+
+    <div class="carrousel" data-carrousel>
+      <button class="carrousel__fleche" type="button" data-direction="-1" aria-label="Films précédents">←</button>
+      <div class="carrousel__fenetre">
+        <ol class="carrousel__piste" data-tous-les-films></ol>
+      </div>
+      <button class="carrousel__fleche" type="button" data-direction="1" aria-label="Films suivants">→</button>
+    </div>
+  </section>
+
+  <section class="section section--nuit" aria-labelledby="titre-apropos">
+    <div class="grille-deux">
+      <div>
+        <h2 class="titre" id="titre-apropos">À propos du projet</h2>
+        <p class="texte-clair">Cette datavisualisation propose une lecture de la filmographie Pixar. La page du projet explique le périmètre des données, les sources et la façon de lire les graphiques.</p>
+        <a class="bouton" href="histoire.html">En savoir plus →</a>
+      </div>
+      <div class="zone-image">
+        <img src="img-pixar-webp/bandeau-films.webp" alt="" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied__haut">
+    <div>
+      <p class="pied__logo">PIXAR</p>
+      <p class="pied__sous">Filmographie et visualisation de données</p>
+    </div>
+    <nav class="pied__liens" aria-label="Liens du pied de page">
+      <a href="index.html" aria-current="page">Accueil</a>
+      <a href="catalogue.html">Films</a>
+      <a href="histoire.html">En savoir plus</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+  <div class="pied__bas">
+    <p>Projet étudiant indépendant, non affilié à Pixar ni à Disney.</p>
+    <a href="#haut">Retour en haut ↑</a>
+  </div>
+</footer>
+
+<!-- Les données d'abord, puis le script qui construit les pages -->
+<script src="films-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

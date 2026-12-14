@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fiche film · Les films Pixar sont-ils rentables ?</title>
+  <meta name="description" content="Fiche d'un film Pixar : budget, box-office mondial et multiplicateur de rentabilité.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anonymous+Pro:wght@700&family=Inter:wght@400;700&family=Stoke:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body id="haut">
+
+<a class="evitement" href="#contenu">Aller au contenu</a>
+
+<header class="entete">
+  <a href="index.html" class="entete__marque" aria-label="Pixar, retour à l'accueil">
+    <img src="img-pixar-webp/logo-pixar.png" alt="" width="104" height="76">
+    <span class="entete__titre">PIXAR</span>
+  </a>
+  <nav class="navbar" aria-label="Navigation principale">
+    <ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="catalogue.html" aria-current="page">Films</a></li>
+      <li><a href="histoire.html">En savoir plus</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main id="contenu">
+  <noscript><p class="noscript">Activez JavaScript pour afficher les données des films.</p></noscript>
+
+  <!-- Fiche + graphique 2 : construits par script.js selon le slug de l'URL (film.html?slug=toy-story) -->
+  <section class="fiche" id="fiche"></section>
+
+  <section class="section section--peche" aria-labelledby="titre-suivants">
+    <h2 class="titre" id="titre-suivants">D'autres films Pixar à découvrir</h2>
+    <p class="sous-titre">Poursuivez la chronologie avec les longs métrages qui ont suivi <span id="titre-film-courant"></span>.</p>
+
+    <ol class="cartes-suivantes" id="films-suivants"></ol>
+  </section>
+
+</main>
+
+<footer class="pied">
+  <div class="pied__haut">
+    <div>
+      <p class="pied__logo">PIXAR</p>
+      <p class="pied__sous">Filmographie et visualisation de données</p>
+    </div>
+    <nav class="pied__liens" aria-label="Liens du pied de page">
+      <a href="index.html">Accueil</a>
+      <a href="catalogue.html" aria-current="page">Films</a>
+      <a href="histoire.html">En savoir plus</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+    </nav>
+  </div>
+  <div class="pied__bas">
+    <p>Projet étudiant indépendant, non affilié à Pixar ni à Disney.</p>
+    <a href="#haut">Retour en haut ↑</a>
+  </div>
+</footer>
+
+<!-- Les données d'abord, puis le script qui construit les pages -->
+<script src="films-data.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
