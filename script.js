@@ -3,8 +3,8 @@
 
 // Méthodologie : seuil de rentabilité estimé = budget × 2,5 (convention de comparaison, pas un bénéfice).
 const SEUIL_RENTABILITE = 2.5;
-// À partir de ×5 : rentabilité élevée (jaune).
-const SEUIL_ELEVEE = 5;
+// À partir de ×3 : rentabilité élevée (jaune). Entre ×2,5 et ×3 : rentabilité faible (bleu).
+const SEUIL_ELEVEE = 3;
 
 /* ---------- Petites fonctions utiles ---------- */
 
@@ -15,7 +15,7 @@ const esc = (texte) => String(texte ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&
 const multiplicateur = (film) =>
   film.budget_production > 0 && film.recettes_mondiales !== null ? film.recettes_mondiales / film.budget_production : null;
 
-// < 2,5 orange | 2,5 à < 5 bleu | >= 5 jaune
+// < 2,5 orange (pas rentable) | 2,5 à < 3 bleu (faible) | >= 3 jaune (élevée)
 const statut = (m) => (m < SEUIL_RENTABILITE ? 'pas-rentable' : m < SEUIL_ELEVEE ? 'faible' : 'elevee');
 
 // 394436586 → « 394 M$ »
@@ -27,10 +27,11 @@ const fois = (m) => `x${m.toLocaleString('fr-FR', { minimumFractionDigits: 1, ma
 
 const lienFiche = (film) => `film.html?slug=${encodeURIComponent(film.slug)}`;
 
-// Affiche du film ; si l'image manque, elle est retirée et le fond gris reste visible
+// Affiche du film (ratio 2/3). width/height réservent la place avant le chargement ;
+// lazy = chargée seulement près de l'écran ; si l'image manque, elle est retirée et le fond gris reste visible.
 const affiche = (film, lazy = true) =>
   film.affiche_webp
-    ? `<img src="${esc(film.affiche_webp)}" alt="Affiche de ${esc(film.titre)}"${lazy ? ' loading="lazy"' : ''} onerror="this.remove()">`
+    ? `<img src="${esc(film.affiche_webp)}" alt="Affiche de ${esc(film.titre)}" width="400" height="600" decoding="async" ${lazy ? 'loading="lazy"' : 'fetchpriority="high"'} onerror="this.remove()">`
     : '';
 
 // Carte d'un film (affiche, titre, année) qui mène à sa fiche
@@ -103,8 +104,8 @@ if (graph1) {
       <p class="graph__axe-titre" id="graph1-titre">Multiplicateur de rentabilité</p>
       <ul class="graph__legende">
         <li><span class="graph__pastille graph__pastille--pas-rentable"></span>Pas rentable (&lt; x2,5)</li>
-        <li><span class="graph__pastille graph__pastille--faible"></span>Rentabilité faible (x2,5 à x5)</li>
-        <li><span class="graph__pastille graph__pastille--elevee"></span>Rentabilité élevée (≥ x5)</li>
+        <li><span class="graph__pastille graph__pastille--faible"></span>Rentabilité faible (x2,5 à x3)</li>
+        <li><span class="graph__pastille graph__pastille--elevee"></span>Rentabilité élevée (≥ x3)</li>
         <li><span class="graph__pastille graph__pastille--inconnu"></span>Budget non renseigné</li>
       </ul>
     </div>

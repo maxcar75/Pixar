@@ -15,18 +15,26 @@
   --gris-clair: #f4f5f6;
 
   /* Couleurs des graphiques */
-  --g-jaune: #ffd65a;     /* rentabilité élevée (>= x5) */
-  --g-bleu: #44b7ff;      /* rentabilité faible (x2,5 à < x5) */
+  --g-jaune: #ffd65a;     /* rentabilité élevée (>= x3) */
+  --g-bleu: #44b7ff;      /* rentabilité faible (x2,5 à < x3) */
   --g-orange: #ff6f00;    /* pas rentable (< x2,5) */
   --g-axe: #ff8d26;
   --g-seuil: #ff4a4a;
   --g-budget: #8f90ff;
   --g-box: #c0e2ff;
 
-  --font-texte: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-titre: 'Anonymous Pro', ui-monospace, monospace;
+  /* Typographie (Google Fonts, chargées dans le <head> de chaque page) :
+     - titres : Inter 700, serré ;
+     - texte courant : Inter 400 ;
+     - accent (hero, navigation, boutons, étiquettes) : Anonymous Pro 700, en capitales ;
+     - graphiques : Stoke ;
+     - logo « PIXAR » : Cinzel 700.
+     Chaque police a des polices de secours proches si Google Fonts ne charge pas. */
+  --font-titre: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-texte: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-accent: 'Anonymous Pro', 'Courier New', ui-monospace, monospace;
   --font-graph: 'Stoke', Georgia, 'Times New Roman', serif;
-  --font-logo: 'Charlemagne', 'Cinzel', Georgia, serif;
+  --font-logo: 'Cinzel', 'Trajan Pro', Georgia, serif;
 
   /* Marge latérale : 95 px sur grand écran, moins sur petit écran */
   --gutter: clamp(20px, 5vw, 95px);
@@ -48,8 +56,17 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-img { display: block; max-width: 100%; }
+img { display: block; max-width: 100%; height: auto; }
 h1, h2, p, dl, dd, figure { margin: 0; }
+
+/* Titres : Inter gras, légèrement resserré */
+h1,
+h2 {
+  font-family: var(--font-titre);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
 
 a:focus-visible,
 button:focus-visible {
@@ -99,6 +116,7 @@ button:focus-visible {
 
 .entete__titre {
   font-family: var(--font-logo);
+  font-weight: 700;
   font-size: clamp(28px, 3.33vw, 64px);
   line-height: 1;
 }
@@ -118,7 +136,7 @@ button:focus-visible {
   border-radius: 999px;
   background: var(--jaune);
   color: var(--nuit);
-  font-family: var(--font-titre);
+  font-family: var(--font-accent);
   font-weight: 700;
   font-size: clamp(12px, 1vw, 19px);
   text-decoration: none;
@@ -197,7 +215,7 @@ button:focus-visible {
   border-radius: 999px;
   background: var(--jaune);
   color: var(--nuit);
-  font-family: var(--font-titre);
+  font-family: var(--font-accent);
   font-weight: 700;
   text-decoration: none;
   text-transform: uppercase;
@@ -239,7 +257,7 @@ button:focus-visible {
 }
 
 .hero h1 {
-  font-family: var(--font-titre);
+  font-family: var(--font-accent);
   font-size: clamp(34px, 4vw, 76px);
   line-height: 1.1;
   letter-spacing: 0.02em;
@@ -733,7 +751,7 @@ button:focus-visible {
 
 .info dt,
 .stat dt {
-  font-family: var(--font-titre);
+  font-family: var(--font-accent);
   font-weight: 700;
   font-size: clamp(12px, 0.8vw, 15px);
   text-transform: uppercase;
@@ -1013,7 +1031,7 @@ button:focus-visible {
 .pied__bas { padding-top: 20px; }
 
 .pied__logo {
-  font-family: var(--font-titre);
+  font-family: var(--font-accent);
   font-weight: 700;
   font-size: clamp(20px, 1.5vw, 28px);
   letter-spacing: 6px;
